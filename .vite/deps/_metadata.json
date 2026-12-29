@@ -1,8 +1,33 @@
 {
-  "hash": "47398c55",
+  "hash": "0d78b8ed",
   "configHash": "dcfb172c",
-  "lockfileHash": "6417c23f",
-  "browserHash": "3239a40f",
-  "optimized": {},
+  "lockfileHash": "7ad0b2ee",
+  "browserHash": "08a68c8e",
+  "optimized": {
+    "gsap": {
+      "src": "../../node_modules/gsap/index.js",
+      "file": "gsap.js",
+      "fileHash": "bee66540",
+      "needsInterop": false
+    },
+    "gsap/ScrollTrigger": {
+      "src": "../../node_modules/gsap/ScrollTrigger.js",
+      "file": "gsap_ScrollTrigger.js",
+      "fileHash": "9c1d18d2",
+      "needsInterop": false
+    },
+    "three": {
+      "src": "../../node_modules/three/build/three.module.js",
+      "file": "three.js",
+      "fileHash": "803322fe",
+      "needsInterop": false
+    },
+    "gsap/ScrollToPlugin": {
+      "src": "../../node_modules/gsap/ScrollToPlugin.js",
+      "file": "gsap_ScrollToPlugin.js",
+      "fileHash": "b832a2ed",
+      "needsInterop": false
+    }
+  },
   "chunks": {}
 }
