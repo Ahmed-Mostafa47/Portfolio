@@ -7,6 +7,7 @@ gsap.registerPlugin(ScrollTrigger);
 initHeader();
 initProjectFilters();
 initContactForm();
+initPointerInteractions();
 const cleanupMotion = initMotion();
 initHeroScene();
 
@@ -17,11 +18,12 @@ function initHeader() {
   if (!header || !menuButton || !nav) return;
 
   const updateScrollState = () => header.classList.toggle('scrolled', window.scrollY > 18);
-  const closeMenu = () => {
-    menuButton.setAttribute('aria-expanded', 'false');
-    menuButton.setAttribute('aria-label', 'Open navigation');
-    nav.classList.remove('is-open');
+  const setMenu = (open) => {
+    menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    menuButton.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('is-open', open && window.innerWidth <= 760);
   };
+  const closeMenu = () => setMenu(false);
 
   window.addEventListener('scroll', updateScrollState, { passive: true });
   window.addEventListener('resize', () => {
@@ -31,18 +33,16 @@ function initHeader() {
 
   menuButton.addEventListener('click', () => {
     const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
-    menuButton.setAttribute('aria-expanded', String(!isOpen));
-    menuButton.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
-    nav.classList.toggle('is-open', !isOpen);
+    setMenu(!isOpen);
   });
-  nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+  nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
   document.addEventListener('pointerdown', (event) => {
-    if (!header.contains(event.target)) closeMenu();
+    if (!header.contains(event.target) && menuButton.getAttribute('aria-expanded') === 'true') setMenu(false);
   });
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
     const wasOpen = menuButton.getAttribute('aria-expanded') === 'true';
-    closeMenu();
+    if (wasOpen) setMenu(false);
     if (wasOpen) menuButton.focus();
   });
 }
@@ -120,6 +120,58 @@ function initContactForm() {
     status.className = type ? `form-message form-message-${type}` : 'form-message';
     status.textContent = message;
   }
+}
+
+function initPointerInteractions() {
+  const finePointer = window.matchMedia('(pointer: fine)').matches;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!finePointer || reducedMotion) return;
+
+  const cursor = document.querySelector('.cursor');
+  if (cursor) {
+    document.body.classList.add('has-cursor');
+    const moveX = gsap.quickTo(cursor, 'x', { duration: 0.18, ease: 'power3.out' });
+    const moveY = gsap.quickTo(cursor, 'y', { duration: 0.18, ease: 'power3.out' });
+    window.addEventListener('pointermove', (event) => {
+      moveX(event.clientX);
+      moveY(event.clientY);
+      cursor.classList.add('is-visible');
+    }, { passive: true });
+
+    document.querySelectorAll('a, button').forEach((element) => {
+      element.addEventListener('pointerenter', () => cursor.classList.add('is-active'));
+      element.addEventListener('pointerleave', () => cursor.classList.remove('is-active'));
+    });
+  }
+
+  document.querySelectorAll('.btn').forEach((button) => {
+    const moveX = gsap.quickTo(button, 'x', { duration: 0.34, ease: 'power3.out' });
+    const moveY = gsap.quickTo(button, 'y', { duration: 0.34, ease: 'power3.out' });
+    button.addEventListener('pointermove', (event) => {
+      const bounds = button.getBoundingClientRect();
+      moveX((event.clientX - bounds.left - bounds.width / 2) * 0.1);
+      moveY((event.clientY - bounds.top - bounds.height / 2) * 0.12);
+    });
+    button.addEventListener('pointerleave', () => {
+      moveX(0);
+      moveY(0);
+    });
+  });
+
+  document.querySelectorAll('.work-card-link').forEach((card) => {
+    gsap.set(card, { transformPerspective: 900, transformOrigin: 'center' });
+    const tiltX = gsap.quickTo(card, 'rotationX', { duration: 0.45, ease: 'power3.out' });
+    const tiltY = gsap.quickTo(card, 'rotationY', { duration: 0.45, ease: 'power3.out' });
+    card.addEventListener('pointermove', (event) => {
+      const bounds = card.getBoundingClientRect();
+      tiltX(((event.clientY - bounds.top) / bounds.height - 0.5) * -2);
+      tiltY(((event.clientX - bounds.left) / bounds.width - 0.5) * 2);
+    });
+    card.addEventListener('pointerleave', () => {
+      tiltX(0);
+      tiltY(0);
+    });
+  });
 }
 
 function initHeroScene() {
