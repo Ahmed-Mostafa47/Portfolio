@@ -1,33 +1,20 @@
-# Portfolio — Ahmed Mostafa
+# Ahmed Mostafa — Portfolio
 
-Digital Product Designer & Security Analyst portfolio.
+A cinematic portfolio for cybersecurity and software engineering, built with semantic HTML, CSS, vanilla JavaScript, GSAP/ScrollTrigger, Three.js, and Vite.
 
 ## Structure
 
-- **Hero** – Name, title, tagline, CTAs (Hire Me, Download CV)
-- **About Me** – Bio
-- **Skills** – Design, Development, Security, Soft skills
-- **Recent Projects** – Filterable grid (Flutter, UI, Backend, Systems)
-- **Contact** – Form (Name, Email, Message)
-- **Footer** – Nav, LinkedIn, GitHub, Email
+- `index.html` contains the portfolio content, navigation, project links, experience timeline, and Formspree contact form.
+- `src/main.js` initializes accessible navigation, project filters, contact form, magnetic controls, card tilt, and the lazy-loaded hero scene.
+- `src/motion.js` coordinates the GSAP typography entrance, section-specific ScrollTrigger reveals, parallax, counters, and active navigation state.
+- `src/scene.js` creates and disposes the mouse-responsive Three.js starfield and rotating hero sculpture.
+- `src/portfolio.css` contains the visual system, responsive layout, and reduced-motion fallbacks.
 
-## Quick Customization
+## Commands
 
-| Item | Location |
-|------|----------|
-| **Download CV** | Add your PDF file as `cv.pdf` in the project root (same folder as `index.html`) |
-| **Contact form** | Replace `YOUR_FORM_ID` in the form `action` with your Formspree ID from [formspree.io](https://formspree.io) |
-| **Project images** | Replace `.work-card-image` divs with `<img>` tags or background-image
+- `npm install` installs dependencies.
+- `npm run dev` starts the local Vite server.
+- `npm run build` creates the production site in `dist/`.
+- `npm run preview` serves the production build locally.
 
-### Styling
-
-Edit `styles.css` – variables at the top:
-
-- `--accent` – Teal accent (default `#20C997`)
-- `--bg-dark` – Main background
-- `--font-sans` – Font family
-
-## Run locally
-
-1. Open `index.html` in a browser, or
-2. Use a local server: `npx serve` or `python -m http.server 8000`
+The current CV is `cv.pdf`; the contact form keeps its existing Formspree endpoint. Project links and portfolio copy are maintained in `index.html`.
